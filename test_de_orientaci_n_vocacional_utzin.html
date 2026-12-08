@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test interactivo de orientación vocacional para aspirantes de preparatoria de la Universidad Tecnológica de Zinacantepec (UTZIN).">
+  <title>Test de Orientación Vocacional — UTZIN</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE (PALETA INSTITUCIONAL UTZIN)
+       ========================================================================== */
+    :root {
+      --green-dark: #0B5D3B;
+      --green-main: #0F764A;
+      --green-hover: #09492E;
+      --green-light: #E6F4EE;
+      --green-border: #B7E1CE;
+      --white: #FFFFFF;
+      --bg-page: #F4F7F5;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --border-subtle: #E5E7EB;
+      --shadow-sm: 0 2px 6px rgba(11, 93, 59, 0.08);
+      --shadow-md: 0 8px 24px rgba(11, 93, 59, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Accesibilidad: foco visible con teclado */
+    :focus-visible {
+      outline: 3px solid var(--green-main);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO INSTITUCIONAL
+       ========================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--white);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .header-nav-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+
+    .header-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y VISTAS
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem 1rem;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       TARJETAS Y BOTONES REUTILIZABLES
+       ========================================================================== */
+    .card {
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+      min-height: 48px; /* Área táctil amplia */
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--green-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      border-color: var(--green-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #d6ede3;
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--green-main);
+      color: var(--green-dark);
+      background-color: var(--green-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .btn-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--green-light);
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* ==========================================================================
+       PANTALLA DE INICIO
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(180deg, var(--white) 0%, #F9FCFA 100%);
+      border-top: 5px solid var(--green-dark);
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: var(--green-dark);
+      margin: 0.75rem 0 0.75rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem 0;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .model-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .model-item {
+      background-color: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .model-item h3 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1rem;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .model-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       PANTALLA DEL TEST VOCACIONAL
+       ========================================================================== */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--green-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-main));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin: 0 0 1.25rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .question-text {
+        font-size: 1.4rem;
+      }
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.15rem;
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--white);
+      cursor: pointer;
+      transition: all var(--transition);
+      min-height: 54px;
+    }
+
+    .option-card:hover {
+      border-color: var(--green-main);
+      background-color: #F7FBF9;
+    }
+
+    .option-card.selected {
+      border-color: var(--green-dark);
+      background-color: var(--green-light);
+      box-shadow: 0 0 0 1px var(--green-dark);
+    }
+
+    .option-radio {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #9CA3AF;
+      border-radius: 50%;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      background-color: var(--white);
+      transition: all var(--transition);
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--green-dark);
+    }
+
+    .option-card.selected .option-radio::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--green-dark);
+    }
+
+    .option-label {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .validation-msg {
+      color: #B91C1C;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .validation-msg.visible {
+      display: block;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       PANTALLA DE RESULTADOS
+       ========================================================================== */
+    .winner-banner {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .winner-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .winner-rank {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .winner-score {
+      background-color: var(--white);
+      color: var(--green-dark);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .winner-title {
+      font-size: 1.6rem;
+      line-height: 1.25;
+      margin: 0 0 0.75rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .winner-title {
+        font-size: 2rem;
+      }
+    }
+
+    .pathway-box {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .pathway-box strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.9;
+      margin-bottom: 0.2rem;
+    }
+
+    .ti-note {
+      margin-top: 0.85rem;
+      background-color: var(--white);
+      color: var(--green-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 720px) {
+      .detail-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .detail-block {
+      background-color: #F9FAFB;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .detail-block.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .detail-block h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      color: var(--green-dark);
+    }
+
+    .detail-block p, .detail-block ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .detail-block ul {
+      padding-left: 1.2rem;
+    }
+
+    .detail-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    .myth-box {
+      background-color: var(--green-light);
+      border-left: 4px solid var(--green-dark);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+
+    /* 2do y 3er lugar */
+    .runner-up-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background-color: var(--white);
+    }
+
+    .runner-up-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .runner-up-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .runner-up-pct {
+      font-weight: 700;
+      color: var(--green-dark);
+      font-size: 0.95rem;
+    }
+
+    .mini-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--green-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.75rem 0;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background-color: var(--green-main);
+      border-radius: 999px;
+    }
+
+    .runner-up-details {
+      display: none;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .runner-up-details.open {
+      display: block;
+    }
+
+    /* Checklist interactivo */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .checklist-item:hover {
+      background-color: #F9FAFB;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green-dark);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CATÁLOGO DE LAS 9 CARRERAS
+       ========================================================================== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .catalog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .catalog-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--green-main);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .catalog-card h3 {
+      margin: 0.35rem 0 0.25rem 0;
+      font-size: 1.1rem;
+      color: var(--green-dark);
+    }
+
+    .catalog-cont {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: var(--green-light);
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA OFICIAL
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 2rem 1.25rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        grid-template-columns: 2fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .footer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .footer-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-link {
+      color: #A7F3D0;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .footer-link:hover {
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       NOTIFICACIÓN TOAST (SIN ALERT)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--text-main);
+      color: var(--white);
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" role="button" tabindex="0" id="brandHomeBtn" aria-label="Volver al inicio del Test Vocacional UTZIN">
+        <div class="brand-badge" aria-hidden="true">UTZIN</div>
+        <div class="brand-text">
+          <span class="brand-title">Orientación Vocacional</span>
+          <span class="brand-subtitle">Universidad Tecnológica de Zinacantepec</span>
+        </div>
+      </div>
+      <button type="button" class="header-nav-btn" id="headerCatalogBtn">Ver 9 carreras</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- ========================================================================
+         VISTA 1: PANTALLA DE INICIO
+         ======================================================================== -->
+    <section id="viewHome" class="view active" aria-labelledby="homeHeading">
+      <div class="card hero-card">
+        <span class="badge">Aspirantes de Preparatoria</span>
+        <h1 id="homeHeading" class="hero-title">¿Qué carrera estudiar en la UTZIN?</h1>
+        <p class="hero-lead">
+          Si tienes entre 17 y 19 años y buscas una carrera práctica sin elegir a ciegas, este test de 12 preguntas situacionales te ayudará a descubrir cuál de los <strong>9 programas de Técnico Superior Universitario (TSU)</strong> encaja mejor con tus intereses reales y cuál será tu Ingeniería o Licenciatura de continuidad.
+        </p>
+
+        <div class="model-grid" aria-label="Resumen del modelo educativo UTZIN">
+          <div class="model-item">
+            <h3>1. Doble Titulación</h3>
+            <p><strong>Etapa 1 (TSU):</strong> aprox. 2 años (6 cuatrimestres). <strong>Etapa 2 (Ingeniería o Licenciatura):</strong> aprox. 1 año 8 meses (5 cuatrimestres).</p>
+          </div>
+          <div class="model-item">
+            <h3>2. Estadías en Empresas</h3>
+            <p>Dedicas un cuatrimestre completo al final de cada etapa a resolver un proyecto real dentro de una empresa u organización.</p>
+          </div>
+          <div class="model-item">
+            <h3>3. Educación Dual</h3>
+            <p>Posibilidad de alternar tus clases presenciales en la UTZIN con formación práctica directa en empresas aliadas.</p>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="startTestBtn">
+            Iniciar Test Vocacional (12 preguntas)
+          </button>
+          <button type="button" class="btn btn-secondary" id="exploreCareersBtn">
+            Explorar las 9 carreras
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 2: TEST VOCACIONAL INTERACTIVO
+         ======================================================================== -->
+    <section id="viewQuiz" class="view" aria-labelledby="questionText">
+      <div class="card">
+        <div class="progress-header">
+          <span id="questionCounter">Pregunta 1 de 12</span>
+          <span id="progressPercent">8%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="questionText" class="question-text"></h2>
+
+        <fieldset class="options-list" id="optionsContainer" aria-label="Opciones de respuesta">
+          <!-- Opciones renderizadas dinámicamente por JS -->
+        </fieldset>
+
+        <div id="validationMsg" class="validation-msg" role="alert">
+          Por favor, selecciona una opción antes de continuar.
+        </div>
+
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-outline" id="prevBtn">Anterior</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 3: PANTALLA DE RESULTADOS
+         ======================================================================== -->
+    <section id="viewResults" class="view" aria-labelledby="winnerTitle">
+      <div id="resultsContainer">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 4: CATÁLOGO RÁPIDO DE LAS 9 CARRERAS
+         ======================================================================== -->
+    <section id="viewCatalog" class="view" aria-labelledby="catalogHeading">
+      <div class="card">
+        <span class="badge">Oferta Educativa UTZIN</span>
+        <h2 id="catalogHeading" class="hero-title" style="font-size: 1.65rem;">Catálogo de las 9 carreras (TSU + Continuidad)</h2>
+        <p class="hero-lead" style="font-size: 0.96rem;">
+          Conoce el enfoque real de cada Técnico Superior Universitario y hacia qué Ingeniería o Licenciatura continúa. Recuerda que los 3 TSU del área de TI se unifican al final en la <strong>Ingeniería en Tecnologías de la Información e Innovación Digital</strong>.
+        </p>
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="catalogStartTestBtn">Hacer el Test Vocacional</button>
+          <button type="button" class="btn btn-outline" id="catalogBackHomeBtn">Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON DATOS OFICIALES -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">Universidad Tecnológica de Zinacantepec (UTZIN)</p>
+        <ul class="footer-list">
+          <li><strong>Dirección:</strong> Av. Libramiento Universidad 106, San Bartolo el Llano, Zinacantepec, Estado de México, C.P. 51361.</li>
+          <li><strong>Teléfono:</strong> 722 690 9580 (ext. 100)</li>
+          <li><strong>Sitio oficial:</strong> <a class="footer-link" href="https://utzinacantepec.edomex.gob.mx" target="_blank" rel="noopener noreferrer">utzinacantepec.edomex.gob.mx</a></li>
+        </ul>
+      </div>
+      <div style="font-size: 0.85rem; opacity: 0.88;">
+        Herramienta orientativa basada en la Guía de Orientación Vocacional UTZIN. Consulta siempre la convocatoria oficial vigente para fechas de ingreso y becas.
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       BASE DE DATOS DE LAS 9 CARRERAS DE LA UTZIN
+       ======================================================================== */
+    const CAREERS = {
+      evnd: {
+        id: "evnd",
+        area: "Tecnologías de la Información",
+        isTI: true,
+        tsu: "TSU en Entornos Virtuales y Negocios Digitales",
+        continuity: "Ingeniería en Tecnologías de la Información e Innovación Digital",
+        about: "Combina tecnología, diseño visual y negocios en internet. Aprenderás a crear experiencias interactivas digitales —como modelos 3D, realidad aumentada, interfaces web atractivas y tiendas en línea— para que las empresas vendan o capaciten mejor.",
+        tools: "Diseño UI/UX, modelado 3D (Blender), motores gráficos (Unity/Unreal), Figma, desarrollo web front-end y plataformas de comercio electrónico.",
+        projects: [
+          "Recorrido virtual interactivo en 3D para mostrar instalaciones industriales o inmobiliarias.",
+          "Diseño y puesta en marcha de una tienda en línea funcional con experiencia de usuario optimizada."
+        ],
+        jobs: "Diseñador UI/UX Junior, Desarrollador Front-end, Modelador 3D Junior o Especialista en E-commerce.",
+        myth: "Mito: «Es solo para hacer videojuegos todo el día». Realidad: Los motores 3D y la realidad virtual se usan muchísimo en capacitación industrial, arquitectura, comercio electrónico y marketing digital."
+      },
+      dsm: {
+        id: "dsm",
+        area: "Tecnologías de la Información",
+        isTI: true,
+        tsu: "TSU en Desarrollo de Software Multiplataforma",
+        continuity: "Ingeniería en Tecnologías de la Información e Innovación Digital",
+        about: "Es la carrera para quienes quieren construir aplicaciones y sistemas desde adentro escribiendo código. Aprenderás a crear apps móviles (Android/iOS), sistemas web y programas de escritorio que resuelvan problemas reales.",
+        tools: "Lógica de programación, Java, JavaScript, Python o C#, bases de datos (SQL/NoSQL), Git/GitHub, VS Code, Android Studio y metodologías ágiles.",
+        projects: [
+          "Sistema web completo de inventarios, citas o ventas con base de datos y control de usuarios para un negocio local.",
+          "Aplicación móvil conectada a un servidor para consultar información o gestionar tareas en tiempo real."
+        ],
+        jobs: "Programador Junior, Desarrollador Web/Móvil, Analista de Bases de Datos o Tester QA.",
+        myth: "Mito: «Los programadores trabajan encerrados sin hablar con nadie». Realidad: El software profesional se construye en equipo con juntas diarias, revisiones de código y trato con clientes."
+      },
+      ird: {
+        id: "ird",
+        area: "Tecnologías de la Información",
+        isTI: true,
+        tsu: "TSU en Infraestructura de Redes Digitales",
+        continuity: "Ingeniería en Tecnologías de la Información e Innovación Digital",
+        about: "Te prepara para diseñar, instalar, configurar y proteger las redes de datos, servidores y sistemas de telecomunicaciones que mantienen conectadas a empresas, escuelas, hospitales e industrias.",
+        tools: "Ruteo y conmutación (switches y routers), Linux y Windows Server, Packet Tracer, cableado estructurado, fibra óptica, ciberseguridad básica y servicios en la nube.",
+        projects: [
+          "Diseño físico y lógico de la red de datos completa para un edificio corporativo o plantel educativo.",
+          "Configuración de servidores locales, telefonía IP y políticas de seguridad (firewalls) para proteger información."
+        ],
+        jobs: "Técnico en Redes, Administrador Junior de Servidores, Especialista de Soporte Técnico Nivel 2 o Auxiliar de Ciberseguridad.",
+        myth: "Mito: «Solo vas a ponchar cables y arreglar el Wi-Fi». Realidad: Incluye administración de servidores Linux, virtualización, servicios en la nube y protección contra ciberataques."
+      },
+      nano: {
+        id: "nano",
+        area: "Ciencias y Tecnología Aplicada",
+        isTI: false,
+        tsu: "TSU en Nanotecnología",
+        continuity: "Ingeniería en Nanotecnología",
+        about: "Estudia y manipula la materia a escala diminuta para crear materiales con propiedades nuevas: recubrimientos que repelen agua, sensores ultrapequeños, filtros más eficientes o materiales más resistentes y ligeros.",
+        tools: "Química general e inorgánica, física moderna, ciencia de materiales, balanzas analíticas, hornos de síntesis, espectrofotómetros y microscopios especializados.",
+        projects: [
+          "Síntesis en laboratorio de nanopartículas metálicas o poliméricas y evaluación de sus propiedades.",
+          "Desarrollo de un recubrimiento superficial hidrofóbico o antibacterial a escala experimental."
+        ],
+        jobs: "Técnico de Laboratorio de Materiales, Analista de Control de Calidad o Auxiliar de Investigación y Desarrollo en industria automotriz, polímeros y energía.",
+        myth: "Mito: «En México no hay trabajo de nanotecnología». Realidad: Muchas industrias (plásticos, pinturas, automotriz, alimentos y calidad) contratan técnicos que dominan caracterización de materiales y laboratorio."
+      },
+      qtf: {
+        id: "qtf",
+        area: "Ciencias de la Salud y Química",
+        isTI: false,
+        tsu: "TSU en Química en Tecnología Farmacéutica",
+        continuity: "Ingeniería en Química Farmacéutica",
+        about: "Se enfoca en cómo se fabrican, analizan y controlan los medicamentos, suplementos y productos cosméticos para garantizar que sean seguros y efectivos bajo normas sanitarias estrictas.",
+        tools: "Química orgánica y analítica, microbiología, formas farmacéuticas, buenas prácticas de manufactura (BPM), tituladores, pH-metros, espectrofotómetros y Farmacopea.",
+        projects: [
+          "Formulación y elaboración a escala laboratorio de una forma farmacéutica o cosmética (gel, crema o solución) con pruebas de estabilidad.",
+          "Análisis fisicoquímico y microbiológico de materias primas para verificar si cumplen especificaciones de calidad."
+        ],
+        jobs: "Técnico de Control de Calidad, Analista Fisicoquímico, Operador Especializado de Producción Farmacéutica o Auxiliar de Validación.",
+        myth: "Mito: «Estudiar esto es para atender el mostrador de una farmacia». Realidad: Te prepara para la industria farmacéutica y laboratorios de fabricación y control de calidad, con fuerte demanda en el Valle de Toluca y Lerma."
+      },
+      merca: {
+        id: "merca",
+        area: "Negocios y Comercialización",
+        isTI: false,
+        tsu: "TSU en Mercadotecnia",
+        continuity: "Licenciatura en Innovación de Negocios y Mercadotecnia",
+        about: "Se enfoca en entender qué necesitan las personas, por qué compran ciertos productos y cómo lograr que una marca conecte con su público mediante investigación, campañas físicas y digitales, y análisis de métricas.",
+        tools: "Investigación de mercados, comportamiento del consumidor, Meta Ads, Google Ads, analítica web, diseño gráfico básico y estadística aplicada.",
+        projects: [
+          "Estudio de mercado real para un negocio local de Zinacantepec o Toluca, desde la encuesta hasta el informe de resultados.",
+          "Campaña integral de lanzamiento para un producto nuevo con identidad visual, presupuesto y calendario de contenidos."
+        ],
+        jobs: "Auxiliar de Mercadotecnia, Community Manager, Analista Junior de Investigación de Mercados o Coordinador de Promociones.",
+        myth: "Mito: «Es solo subir videos a TikTok y hacer dibujos». Realidad: Gran parte del trabajo consiste en analizar números, presupuestos, encuestas y métricas para justificar cada peso invertido."
+      },
+      ventas: {
+        id: "ventas",
+        area: "Negocios y Comercialización",
+        isTI: false,
+        tsu: "TSU en Ventas",
+        continuity: "Licenciatura en Innovación de Negocios y Mercadotecnia",
+        about: "Es la carrera enfocada en generar ingresos directos para una organización mediante relaciones comerciales profesionales: prospectar clientes, negociar acuerdos, administrar territorios y coordinar puntos de venta.",
+        tools: "Técnicas de negociación y cierre, sistemas CRM, merchandising, logística comercial, pronósticos de ventas y hojas de cálculo para comisiones y cuotas.",
+        projects: [
+          "Plan de prospección y cartera de clientes B2B (empresa a empresa) para una distribuidora regional.",
+          "Rediseño del acomodo y experiencia de compra en un establecimiento comercial (proyecto de merchandising)."
+        ],
+        jobs: "Ejecutivo de Ventas Junior, Supervisor de Punto de Venta, Asesor Comercial o Auxiliar de Cuentas Clave.",
+        myth: "Mito: «Un buen vendedor nace, no se hace». Realidad: La venta profesional se basa en procesos estructurados, escucha activa y seguimiento en software CRM que cualquier estudiante disciplinado puede dominar."
+      },
+      conta: {
+        id: "conta",
+        area: "Finanzas y Fiscal",
+        isTI: false,
+        tsu: "TSU en Contaduría",
+        continuity: "Licenciatura en Contaduría",
+        about: "Es el lenguaje financiero de cualquier empresa. Aprenderás a registrar, ordenar e interpretar el dinero que entra y sale de un negocio, calcular impuestos ante el SAT y generar reportes para tomar decisiones económicas.",
+        tools: "Contabilidad financiera, costos, impuestos (ISR, IVA), nóminas, software contable (CONTPAQi/COI), Excel avanzado y facturación electrónica (CFDI).",
+        projects: [
+          "Registro contable completo de un mes de operaciones de una empresa simulada hasta generar estados financieros.",
+          "Cálculo de nómina, aguinaldo, cuotas de seguridad social e impuestos de una plantilla de trabajadores."
+        ],
+        jobs: "Auxiliar Contable, Analista de Cuentas por Pagar/Cobrar, Auxiliar de Nóminas o Asistente Fiscal.",
+        myth: "Mito: «La contaduría la va a reemplazar la inteligencia artificial». Realidad: La tecnología automatiza la captura repetitiva, pero se necesitan profesionales que interpreten leyes fiscales cambiantes y asesoren negocios."
+      },
+      gch: {
+        id: "gch",
+        area: "Gestión Organizacional",
+        isTI: false,
+        tsu: "TSU en Gestión del Capital Humano",
+        continuity: "Licenciatura en Administración",
+        about: "Se enfoca en las personas que trabajan dentro de una empresa: reclutar al candidato adecuado, capacitarlo, calcular su pago y prestaciones, cuidar el clima laboral y cumplir con la Ley Federal del Trabajo.",
+        tools: "Reclutamiento y selección, pruebas psicométricas, sueldos y salarios, legislación laboral, seguridad e higiene, software de nómina y trámites ante IMSS/STPS.",
+        projects: [
+          "Proceso completo de reclutamiento y selección para una vacante real, desde el perfil de puesto hasta la guía de entrevista.",
+          "Plan anual de capacitación y diagnóstico de clima laboral para una empresa mediana."
+        ],
+        jobs: "Auxiliar de Recursos Humanos, Reclutador Junior, Auxiliar de Capacitación o Analista de Administración de Personal.",
+        myth: "Mito: «Recursos Humanos solo organiza fiestas y despide gente». Realidad: Es un área estratégica y legalmente delicada; un error en contratos, nóminas o seguridad laboral puede costar demandas fuertes."
+      }
+    };
+
+    /* ========================================================================
+       12 PREGUNTAS SITUACIONALES CON PUNTUACIÓN PONDERADA
+       ======================================================================== */
+    const QUESTIONS = [
+      {
+        text: "1. Si te dieran un fin de semana libre para aprender algo nuevo por tu cuenta, ¿qué elegirías primero?",
+        options: [
+          { label: "Crear una página web interactiva, diseñar interfaces o modelar objetos en 3D.", scores: { evnd: 3, dsm: 1, merca: 1 } },
+          { label: "Aprender a programar una app móvil o automatizar tareas con código.", scores: { dsm: 3, ird: 1, evnd: 1 } },
+          { label: "Hacer experimentos de química, analizar materiales o entender cómo se fabrican productos.", scores: { nano: 3, qtf: 3 } },
+          { label: "Analizar cómo crecen los negocios, cómo convencer clientes o cómo administrar dinero y equipos.", scores: { merca: 2, ventas: 2, conta: 2, gch: 2 } }
+        ]
+      },
+      {
+        text: "2. ¿Cuál es tu relación real con las matemáticas y las ciencias exactas (química y física)?",
+        options: [
+          { label: "Me gustan mucho la química, la física y el laboratorio; no me asusta estudiarlas a fondo.", scores: { nano: 3, qtf: 3 } },
+          { label: "Prefiero la lógica, los algoritmos y resolver problemas técnicos en computadora.", scores: { dsm: 3, ird: 3, evnd: 1 } },
+          { label: "Me llevo bien con porcentajes, cuentas claras, Excel y reglas numéricas ordenadas.", scores: { conta: 3, ventas: 1, merca: 1 } },
+          { label: "Prefiero usarlas solo como herramienta práctica; mi fuerte es la creatividad o el trato con personas.", scores: { merca: 2, gch: 3, evnd: 2, ventas: 2 } }
+        ]
+      },
+      {
+        text: "3. Imagina que trabajas en el área de tecnología de una empresa. ¿Qué rol te emociona más?",
+        options: [
+          { label: "Diseñar cómo se ve y se siente la app, crear recorridos 3D o tiendas en línea atractivas.", scores: { evnd: 4, merca: 1 } },
+          { label: "Programar el sistema interno, las bases de datos y hacer que la aplicación funcione sin fallas.", scores: { dsm: 4 } },
+          { label: "Configurar los servidores, el cableado, la red Wi-Fi segura y proteger a la empresa de ciberataques.", scores: { ird: 4 } },
+          { label: "Sinceramente, prefiero un área que no sea de sistemas ni tecnología informática.", scores: { qtf: 1, nano: 1, merca: 1, ventas: 1, conta: 1, gch: 1 } }
+        ]
+      },
+      {
+        text: "4. Si te pusieran en un laboratorio científico, ¿qué tipo de proyecto te llamaría más la atención?",
+        options: [
+          { label: "Formular medicamentos, cremas o suplementos y verificar que cumplan normas sanitarias para la salud.", scores: { qtf: 4 } },
+          { label: "Crear materiales nuevos a escala microscópica (recubrimientos, filtros, sensores o polímeros avanzados).", scores: { nano: 4 } },
+          { label: "Preferiría un laboratorio de cómputo o servidores antes que uno de sustancias químicas.", scores: { dsm: 2, ird: 2, evnd: 2 } },
+          { label: "Ninguno de laboratorio; prefiero oficinas, agencias, trato con clientes o gestión de personal.", scores: { merca: 2, ventas: 2, conta: 2, gch: 2 } }
+        ]
+      },
+      {
+        text: "5. En un negocio o empresa comercial, ¿dónde sientes que aportarías más valor?",
+        options: [
+          { label: "Investigando qué quiere el público y creando campañas publicitarias físicas y digitales.", scores: { merca: 4, evnd: 1 } },
+          { label: "Negociando directamente con clientes, cerrando tratos y cumpliendo metas de ingresos.", scores: { ventas: 4 } },
+          { label: "Llevando el registro exacto de ingresos, gastos, nóminas y cálculo de impuestos ante el SAT.", scores: { conta: 4 } },
+          { label: "Reclutando talento, capacitando al personal y cuidando el ambiente y las leyes laborales.", scores: { gch: 4 } }
+        ]
+      },
+      {
+        text: "6. ¿En qué tipo de entorno laboral te visualizas más cómodo trabajando todos los días?",
+        options: [
+          { label: "En una oficina tecnológica, estudio digital o trabajando de forma remota frente a la computadora.", scores: { dsm: 3, evnd: 3, merca: 1 } },
+          { label: "En centros de datos, instalando equipos físicos de red y administrando infraestructura técnica.", scores: { ird: 4 } },
+          { label: "Con bata y equipo de seguridad en un laboratorio o planta industrial regulada.", scores: { qtf: 3, nano: 3 } },
+          { label: "En oficinas corporativas, agencias, puntos de venta o visitando clientes y empresas.", scores: { ventas: 3, merca: 2, gch: 2, conta: 2 } }
+        ]
+      },
+      {
+        text: "7. ¿Cómo prefieres trabajar cuando tienes un proyecto importante?",
+        options: [
+          { label: "De forma ordenada, concentrado e individual, siguiendo reglas claras y verificando cada dato.", scores: { conta: 3, dsm: 2, qtf: 1 } },
+          { label: "En equipo creativo, haciendo lluvia de ideas, diseñando propuestas visuales y presentando resultados.", scores: { merca: 3, evnd: 3 } },
+          { label: "Tratando constantemente con personas: entrevistando, negociando, mediando o convenciendo.", scores: { ventas: 3, gch: 3 } },
+          { label: "En equipo técnico o de laboratorio, dividiendo pruebas, configuraciones o experimentos.", scores: { nano: 2, qtf: 2, ird: 2, dsm: 2 } }
+        ]
+      },
+      {
+        text: "8. ¿Qué nivel de creatividad visual o de campañas te gustaría tener en tu carrera?",
+        options: [
+          { label: "Muy alto: quiero diseñar experiencias visuales, 3D, interfaces o campañas llamativas.", scores: { evnd: 3, merca: 3 } },
+          { label: "Medio-alto: me gusta crear soluciones nuevas (software o nuevos materiales), aunque sea más técnico.", scores: { dsm: 2, nano: 3 } },
+          { label: "Medio: prefiero creatividad práctica para negociar con clientes o mejorar el ambiente de un equipo.", scores: { ventas: 2, gch: 2 } },
+          { label: "Bajo: prefiero precisión técnica, protocolos exactos, leyes o infraestructura que funcione al 100%.", scores: { conta: 3, ird: 3, qtf: 2 } }
+        ]
+      },
+      {
+        text: "9. Un negocio local en Zinacantepec tiene problemas y te pide ayuda. ¿Qué problema preferirías resolver?",
+        options: [
+          { label: "No tienen presencia en internet ni tienda en línea atractiva para mostrar sus productos.", scores: { evnd: 3, merca: 2 } },
+          { label: "Pierden el control de su inventario y necesitan una app o sistema a la medida.", scores: { dsm: 3 } },
+          { label: "Su internet y computadoras fallan todo el tiempo y temen perder su información.", scores: { ird: 3 } },
+          { label: "No saben si están ganando dinero, tienen atrasos fiscales o mucha rotación de empleados.", scores: { conta: 3, gch: 2, ventas: 1 } }
+        ]
+      },
+      {
+        text: "10. ¿Qué frase de descarte te describe mejor?",
+        options: [
+          { label: "Me gusta la tecnología y programar, pero NO me interesa el cableado físico ni el diseño 3D.", scores: { dsm: 3 } },
+          { label: "Me gusta el mundo de los negocios, pero NO quiero llevar impuestos ni vender uno a uno.", scores: { merca: 3, gch: 2 } },
+          { label: "Me gusta la ciencia y la química, y quiero un sector muy enfocado en medicamentos y salud.", scores: { qtf: 3 } },
+          { label: "Me gusta el orden, las leyes y los números exactos; NO me interesa hacer campañas publicitarias.", scores: { conta: 3, ird: 1 } }
+        ]
+      },
+      {
+        text: "11. ¿Qué tipo de herramientas te gustaría dominar durante tu carrera en la UTZIN?",
+        options: [
+          { label: "Unity, Blender, Figma y plataformas de comercio electrónico.", scores: { evnd: 4 } },
+          { label: "Java, Python, SQL, GitHub y entornos para crear apps web y móviles.", scores: { dsm: 4 } },
+          { label: "Routers, switches, servidores Linux, firewalls y monitoreo de redes.", scores: { ird: 4 } },
+          { label: "Espectrofotómetros, microscopios, balanzas analíticas y protocolos de laboratorio.", scores: { nano: 3, qtf: 3 } }
+        ]
+      },
+      {
+        text: "12. Pensando en tu continuidad (Etapa 2), ¿qué título profesional te ilusiona más ver con tu nombre?",
+        options: [
+          { label: "Ingeniería en Tecnologías de la Información e Innovación Digital.", scores: { evnd: 2, dsm: 2, ird: 2 } },
+          { label: "Ingeniería en Nanotecnología o Ingeniería en Química Farmacéutica.", scores: { nano: 2, qtf: 2 } },
+          { label: "Licenciatura en Innovación de Negocios y Mercadotecnia.", scores: { merca: 2, ventas: 2 } },
+          { label: "Licenciatura en Contaduría o Licenciatura en Administración.", scores: { conta: 2, gch: 2 } }
+        ]
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      "Elegí mis 2 carreras finalistas y comparé sus fichas completas (incluyendo su continuidad a Ingeniería o Licenciatura).",
+      "Revisé la sección «Mito vs. Realidad» de mi primera opción y me siento cómodo con el trabajo real que implica.",
+      "Verifiqué el tiempo de traslado diario hacia San Bartolo el Llano, Zinacantepec, considerando la modalidad presencial.",
+      "Consulté el plan de estudios vigente en el sitio oficial de la UTZIN para ver las materias por cuatrimestre.",
+      "Platiqué mi decisión con mi familia o con alguien que trabaje en un área parecida para resolver dudas prácticas."
+    ];
+
+    /* ========================================================================
+       ESTADO DE LA APLICACIÓN
+       ======================================================================== */
+    let currentQuestionIndex = 0;
+    const userAnswers = new Array(QUESTIONS.length).fill(null);
+    let lastRankedResults = [];
+
+    /* ========================================================================
+       ELEMENTOS DEL DOM
+       ======================================================================== */
+    const views = {
+      home: document.getElementById("viewHome"),
+      quiz: document.getElementById("viewQuiz"),
+      results: document.getElementById("viewResults"),
+      catalog: document.getElementById("viewCatalog")
+    };
+
+    const questionCounter = document.getElementById("questionCounter");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const validationMsg = document.getElementById("validationMsg");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const catalogGrid = document.getElementById("catalogGrid");
+    const toastEl = document.getElementById("toast");
+
+    /* ========================================================================
+       NAVEGACIÓN ENTRE VISTAS
+       ======================================================================== */
+    function showView(viewKey) {
+      Object.keys(views).forEach(key => {
+        views[key].classList.toggle("active", key === viewKey);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3000);
+    }
+
+    /* ========================================================================
+       LÓGICA DEL TEST VOCACIONAL
+       ======================================================================== */
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      userAnswers.fill(null);
+      renderQuestion();
+      showView("quiz");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+      questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} de ${total}`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.setAttribute("aria-valuenow", pct);
+      progressFill.style.width = `${pct}%`;
+      questionText.textContent = q.text;
+      validationMsg.classList.remove("visible");
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const isSelected = userAnswers[currentQuestionIndex] === idx;
+        const label = document.createElement("label");
+        label.className = `option-card${isSelected ? " selected" : ""}`;
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q_${currentQuestionIndex}`;
+        input.value = idx;
+        input.className = "option-radio";
+        input.checked = isSelected;
+
+        input.addEventListener("change", () => {
+          userAnswers[currentQuestionIndex] = idx;
+          validationMsg.classList.remove("visible");
+          document.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+          label.classList.add("selected");
+        });
+
+        const span = document.createElement("span");
+        span.className = "option-label";
+        span.textContent = opt.label;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        optionsContainer.appendChild(label);
+      });
+
+      prevBtn.disabled = currentQuestionIndex === 0;
+      nextBtn.textContent = currentQuestionIndex === total - 1 ? "Ver mi resultado" : "Siguiente";
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (userAnswers[currentQuestionIndex] === null) {
+        validationMsg.classList.add("visible");
+        return;
+      }
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        calculateAndShowResults();
+      }
+    });
+
+    /* ========================================================================
+       CÁLCULO DE AFINIDAD Y RENDERIZADO DE RESULTADOS
+       ======================================================================== */
+    function calculateAndShowResults() {
+      const scores = {};
+      const maxPossible = {};
+
+      Object.keys(CAREERS).forEach(id => {
+        scores[id] = 0;
+        maxPossible[id] = 0;
+      });
+
+      // Calcular puntaje máximo teórico por carrera para obtener porcentajes reales
+      QUESTIONS.forEach((q, qIdx) => {
+        const bestForCareerInQ = {};
+        q.options.forEach(opt => {
+          Object.entries(opt.scores).forEach(([cid, pts]) => {
+            if (!bestForCareerInQ[cid] || pts > bestForCareerInQ[cid]) {
+              bestForCareerInQ[cid] = pts;
+            }
+          });
+        });
+        Object.entries(bestForCareerInQ).forEach(([cid, pts]) => {
+          maxPossible[cid] += pts;
+        });
+
+        // Sumar puntaje elegido por el usuario
+        const chosenOpt = q.options[userAnswers[qIdx]];
+        if (chosenOpt) {
+          Object.entries(chosenOpt.scores).forEach(([cid, pts]) => {
+            scores[cid] += pts;
+          });
+        }
+      });
+
+      lastRankedResults = Object.keys(CAREERS)
+        .map(id => {
+          const rawPct = maxPossible[id] > 0 ? Math.round((scores[id] / maxPossible[id]) * 100) : 0;
+          return {
+            career: CAREERS[id],
+            score: scores[id],
+            percent: Math.min(99, Math.max(15, rawPct))
+          };
+        })
+        .sort((a, b) => b.percent - a.percent || b.score - a.score);
+
+      renderResults();
+      showView("results");
+    }
+
+    function renderResults() {
+      const top1 = lastRankedResults[0];
+      const runnersUp = [lastRankedResults[1], lastRankedResults[2]];
+      const c1 = top1.career;
+
+      const tiNoteHtml = c1.isTI
+        ? `<div class="ti-note"><strong>Nota importante sobre TI en la UTZIN:</strong> Los tres TSU del área de Tecnologías de la Información (Entornos Virtuales, Desarrollo de Software e Infraestructura de Redes) se unifican al final en la <strong>Ingeniería en Tecnologías de la Información e Innovación Digital</strong>. Así eliges tu especialidad práctica desde el inicio y luego integras una visión directiva completa.</div>`
+        : "";
+
+      const runnersUpHtml = runnersUp.map((item, index) => {
+        const c = item.career;
+        const rankNum = index + 2;
+        return `
+          <div class="runner-up-card">
+            <div class="runner-up-header">
+              <h3 class="runner-up-title">${rankNum}.º lugar: ${c.tsu}</h3>
+              <span class="runner-up-pct">${item.percent}% de afinidad</span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-muted);">
+              Continuidad: <strong>${c.continuity}</strong>
+            </div>
+            <div class="mini-bar-track" aria-hidden="true">
+              <div class="mini-bar-fill" style="width: ${item.percent}%;"></div>
+            </div>
+            <button type="button" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.88rem; min-height: 40px;" onclick="toggleRunnerDetails('runner_${rankNum}', this)" aria-expanded="false">
+              Ver detalles y comparar
+            </button>
+            <div id="runner_${rankNum}" class="runner-up-details">
+              <p style="margin: 0 0 0.5rem 0; font-size: 0.93rem;"><strong>¿De qué trata?</strong> ${c.about}</p>
+              <p style="margin: 0 0 0.5rem 0; font-size: 0.93rem;"><strong>Herramientas clave:</strong> ${c.tools}</p>
+              <p style="margin: 0; font-size: 0.93rem;"><strong>Puestos reales:</strong> ${c.jobs}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const checklistHtml = CHECKLIST_ITEMS.map((text, idx) => `
+        <label class="checklist-item" id="chkLabel_${idx}">
+          <input type="checkbox" onchange="toggleChecklist(${idx}, this)">
+          <span>${text}</span>
+        </label>
+      `).join("");
+
+      resultsContainer.innerHTML = `
+        <div class="winner-banner">
+          <div class="winner-top">
+            <span class="winner-rank">Tu #1 Recomendación UTZIN</span>
+            <span class="winner-score">${top1.percent}% de afinidad</span>
+          </div>
+          <h2 id="winnerTitle" class="winner-title">${c1.tsu}</h2>
+          <div class="pathway-box">
+            <strong>Ruta de doble titulación (menos de 4 años)</strong>
+            ${c1.tsu} &rarr; ${c1.continuity}
+          </div>
+          ${tiNoteHtml}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--green-dark); font-size: 1.25rem;">Ficha completa de tu carrera #1</h3>
+          <div class="detail-grid">
+            <div class="detail-block full-width">
+              <h3>¿De qué trata realmente?</h3>
+              <p>${c1.about}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Herramientas y materias clave</h3>
+              <p>${c1.tools}</p>
+            </div>
+            <div class="detail-block">
+              <h3>Puestos laborales reales</h3>
+              <p>${c1.jobs}</p>
+            </div>
+            <div class="detail-block full-width">
+              <h3>2 proyectos típicos mientras estudias</h3>
+              <ul>
+                <li>${c1.projects[0]}</li>
+                <li>${c1.projects[1]}</li>
+              </ul>
+            </div>
+            <div class="detail-block full-width myth-box">
+              <h3>Mito vs. Realidad</h3>
+              <p>${c1.myth}</p>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="copyResultText()">Copiar mi resultado</button>
+            <button type="button" class="btn btn-secondary" onclick="startQuiz()">Repetir el test</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--green-dark); font-size: 1.2rem;">Tus otras opciones más afines (2.º y 3.er lugar)</h3>
+          <p style="margin-top: 0; color: var(--text-muted); font-size: 0.94rem;">Compara tus finalistas antes de tomar tu decisión definitiva:</p>
+          ${runnersUpHtml}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--green-dark); font-size: 1.2rem;">Checklist antes de inscribirte</h3>
+          <p style="margin-top: 0; color: var(--text-muted); font-size: 0.94rem;">Marca cada paso conforme lo completes:</p>
+          <div class="checklist">
+            ${checklistHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // Funciones globales para interacciones en resultados
+    window.toggleRunnerDetails = function(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.textContent = isOpen ? "Ocultar detalles" : "Ver detalles y comparar";
+    };
+
+    window.toggleChecklist = function(idx, checkbox) {
+      const label = document.getElementById(`chkLabel_${idx}`);
+      label.classList.toggle("checked", checkbox.checked);
+    };
+
+    window.copyResultText = function() {
+      if (!lastRankedResults.length) return;
+      const r1 = lastRankedResults[0];
+      const r2 = lastRankedResults[1];
+      const r3 = lastRankedResults[2];
+
+      const summary = [
+        "Mi resultado en el Test Vocacional UTZIN:",
+        `1. ${r1.career.tsu} (${r1.percent}% afinidad) -> Continuidad: ${r1.career.continuity}`,
+        `2. ${r2.career.tsu} (${r2.percent}% afinidad)`,
+        `3. ${r3.career.tsu} (${r3.percent}% afinidad)`,
+        "Más info oficial: https://utzinacantepec.edomex.gob.mx"
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = summary;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("¡Resultado copiado! Ya puedes pegarlo en WhatsApp o compartirlo con tu familia.");
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente. Intenta seleccionar el texto manualmente.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    };
+
+    /* ========================================================================
+       RENDERIZADO DEL CATÁLOGO DE LAS 9 CARRERAS
+       ======================================================================== */
+    function renderCatalog() {
+      catalogGrid.innerHTML = Object.values(CAREERS).map(c => `
+        <article class="catalog-card">
+          <div>
+            <span class="badge">${c.area}</span>
+            <h3>${c.tsu}</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin: 0.5rem 0;">${c.about}</p>
+          </div>
+          <div class="catalog-cont">
+            Continuidad: ${c.continuity}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* ========================================================================
+       EVENTOS INICIALES
+       ======================================================================== */
+    document.getElementById("startTestBtn").addEventListener("click", startQuiz);
+    document.getElementById("catalogStartTestBtn").addEventListener("click", startQuiz);
+    document.getElementById("exploreCareersBtn").addEventListener("click", () => showView("catalog"));
+    document.getElementById("headerCatalogBtn").addEventListener("click", () => showView("catalog"));
+    document.getElementById("catalogBackHomeBtn").addEventListener("click", () => showView("home"));
+
+    const brandHomeBtn = document.getElementById("brandHomeBtn");
+    brandHomeBtn.addEventListener("click", () => showView("home"));
+    brandHomeBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showView("home");
+      }
+    });
+
+    // Inicializar catálogo al cargar
+    renderCatalog();
+  </script>
+</body>
+</html>
